@@ -5,7 +5,7 @@ tap-to-enter opening with background chant and flower shower, blessings header, 
 ceremony cards with images, venue with Maps link, hosts, and phone RSVP.
 
 **Live event:** Sunday, December 6, 2026 · 6:30 AM · 116 Greenthread Dr, Liberty Hill, TX 78642
-**Hosts:** Pratyusha Chinthalacheruvu & Naresh · Reshitha Sri · Chethan Shiv
+**Hosts:** Naresh & Pratyusha Chinthalacheruvu
 
 ## Reuse it for the next puja
 
