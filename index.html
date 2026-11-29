@@ -297,9 +297,19 @@
 const CONFIG = {
   // Sunday, December 6, 2026, 6:30 PM Central (for the countdown)
   eventDateISO: "2026-12-06T18:30:00-06:00",
-  // Email that receives the RSVP form submissions (host inbox).
-  // Change this to the host's email so RSVPs go straight to them.
-  rsvpEmail: "chnagaraj68@gmail.com",
+  // Google Form that receives the RSVPs — responses land in a private
+  // Google Sheet only the host can open (see README for the sheet link).
+  googleFormResponse: "https://docs.google.com/forms/d/e/1FAIpQLSdl7vUBsWR8dgAqb-MJ5pxuceVFce792zO-zq4toAlrRaPGmg/formResponse",
+  googleFormEntries: {
+    firstName: "entry.54324594",
+    lastName: "entry.2021996790",
+    email: "entry.2115896502",
+    phone: "entry.2142565314",
+    attending: "entry.1885217703",
+    guests: "entry.2080087389",
+    kids: "entry.2044628295",
+    message: "entry.547488174"
+  },
   // Host RSVP phone — set this (e.g. "+1 512 555 0123") and the RSVP
   // number, Call button and WhatsApp button appear automatically.
   rsvpPhone: ""
@@ -321,35 +331,34 @@ const CONFIG = {
   wa.style.display = "inline-block";
 })();
 
-// RSVP form — emails the full response to the host inbox (CONFIG.rsvpEmail)
+// RSVP form — submits into the host-only Google Form/Sheet (CONFIG above).
+// Guests stay on this page; only the host sees the responses and totals.
 (function(){
   const form = document.getElementById('rsvpForm');
   const status = document.getElementById('rsvpStatus');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(form);
-    const name = (fd.get('firstName') + ' ' + fd.get('lastName')).trim();
-    status.textContent = "Sending your RSVP…";
+    const E = CONFIG.googleFormEntries;
+    const body = new URLSearchParams();
+    body.set(E.firstName, fd.get('firstName') || "");
+    body.set(E.lastName, fd.get('lastName') || "");
+    body.set(E.email, fd.get('email') || "");
+    body.set(E.phone, fd.get('phone') || "");
+    body.set(E.attending, fd.get('attending') || "Yes");
+    body.set(E.guests, fd.get('guests') || "0");
+    body.set(E.kids, fd.get('kids') || "0");
+    body.set(E.message, fd.get('message') || "");
+    status.textContent = "Submitting…";
     try {
-      const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.rsvpEmail), {
+      await fetch(CONFIG.googleFormResponse, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          _subject: "Puja RSVP — " + name,
-          _template: "table",
-          "Name": name,
-          "Email": fd.get('email'),
-          "Phone": fd.get('phone') || "—",
-          "Attending": fd.get('attending'),
-          "Guests (adults)": fd.get('guests'),
-          "Kids": fd.get('kids') || "0",
-          "Total attending": String((parseInt(fd.get('guests')||0,10) + parseInt(fd.get('kids')||0,10))),
-          "Message": fd.get('message') || "—"
-        })
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString()
       });
-      if(!res.ok) throw new Error("send failed");
       form.reset();
-      status.textContent = "🙏 Dhanyavadalu, " + name + "! Your RSVP has been sent to the hosts.";
+      status.innerHTML = "🙏 <strong>Thank you for submitting!</strong><br>Looking forward to meeting you.";
     } catch(err) {
       status.textContent = "Sorry, the RSVP could not be sent. Please call the hosts to RSVP.";
     }

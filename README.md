@@ -22,3 +22,17 @@ Everything event-specific lives in one place:
    browsers require a tap before audio can play).
 
 No build step — plain HTML/CSS/JS. Host it anywhere static (GitHub Pages, Netlify, Vercel).
+
+## RSVP — host-only view
+
+The RSVP form on the page submits into a Google Form; responses land in a
+private Google Sheet that only the form owner's Google account can open:
+
+- **Responses sheet (host only):** https://docs.google.com/spreadsheets/d/1RzxYKBwD-s4uxHMSW25VYn0v5Dw4NEM9XPFgJNBL6Hw/edit
+- **Form editor:** https://docs.google.com/forms/d/1V67etSHZU9YBjZQdqjuvRh8e7euNMa53dAL9-0TUpCg/edit
+
+In the sheet, sum the "Guests (adults)" and "Kids" columns for the total
+headcount. Guests never see the sheet or each other's responses.
+The Google Form entry IDs are mapped in the `CONFIG` block in `index.html` —
+if the form questions are ever recreated, refresh them from the new form's
+pre-filled link.
