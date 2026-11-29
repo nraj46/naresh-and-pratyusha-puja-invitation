@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Satyanarayana Vratham & Rudrabhishekam | Puja Invitation</title>
+<meta name="description" content="With divine blessings, you are cordially invited to Sri Satyanarayana Vratham and Rudrabhishekam on Sunday, December 6, 2026 at 6:30 AM, Liberty Hill, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#4a0e12; --maroon2:#671a1c; --deep:#2b0609;
+    --gold:#d4af37; --gold2:#f0d98c; --cream:#fdf6e3; --ink:#3a2320;
+    --saffron:#e07b24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;background:var(--deep);color:var(--ink);overflow-x:hidden}
+  h1,h2,h3{font-family:'Marcellus',serif;font-weight:400}
+  .serif-i{font-family:'Cormorant Garamond',serif;font-style:italic}
+
+  /* ---------- Entry overlay ---------- */
+  #entry{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    background:radial-gradient(ellipse at 50% 35%, #7a2320 0%, var(--maroon) 55%, var(--deep) 100%);color:var(--cream);padding:24px;cursor:pointer;transition:opacity .9s ease, visibility .9s}
+  #entry.hide{opacity:0;visibility:hidden}
+  #entry .om{font-size:64px;color:var(--gold);text-shadow:0 0 34px rgba(212,175,55,.65);animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  #entry h1{font-size:clamp(26px,6vw,44px);color:var(--gold2);letter-spacing:1px;margin:14px 0 6px}
+  #entry p{font-weight:300;letter-spacing:2.5px;text-transform:uppercase;font-size:12px;color:#f3e2b3}
+  #entry .tap{margin-top:34px;border:1px solid var(--gold);color:var(--gold2);padding:13px 30px;border-radius:999px;font-size:14px;letter-spacing:1.5px;background:rgba(212,175,55,.08);animation:pulse 2.6s ease-in-out infinite}
+  #entry .date{margin-top:20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#ffe9b0}
+
+  /* ---------- Petals ---------- */
+  #petals{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+  .petal{position:absolute;top:-40px;border-radius:80% 0 80% 0;opacity:.85;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(560deg)}}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  .card{background:linear-gradient(180deg,#fffdf4,#fdf3d7);border:1px solid #e6cf8f;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.35);padding:38px 30px;text-align:center;position:relative}
+  .card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(176,132,34,.45);border-radius:12px;pointer-events:none}
+  .divider{color:var(--gold);font-size:20px;letter-spacing:12px;margin:10px 0}
+  .kicker{letter-spacing:3.5px;text-transform:uppercase;font-size:11.5px;color:#a4760f;font-weight:600}
+
+  /* ---------- Hero ---------- */
+  .hero{background:radial-gradient(ellipse at 50% 0%, #7a2320 0%, var(--maroon) 58%, var(--deep) 100%);color:var(--cream);text-align:center;padding:74px 20px 84px;position:relative}
+  .hero .sloka{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,3.6vw,22px);color:var(--gold2);letter-spacing:1px}
+  .hero .om-big{font-size:52px;color:var(--gold);text-shadow:0 0 30px rgba(212,175,55,.6);margin:16px 0 4px}
+  .hero h1{font-size:clamp(32px,7.4vw,58px);line-height:1.18;color:#fff3d6;margin:12px 8px}
+  .hero h1 .amp{color:var(--gold);font-family:'Cormorant Garamond',serif;font-style:italic}
+  .hero .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,4vw,24px);color:#f6dfa2}
+  .hero .when{margin-top:26px;display:inline-block;border:1px solid rgba(212,175,55,.65);border-radius:999px;padding:11px 26px;font-size:14.5px;letter-spacing:1.6px;color:#ffeec0;background:rgba(0,0,0,.22)}
+  .gopuram{width:min(520px,88vw);margin:30px auto 0;display:block;opacity:.95}
+
+  /* ---------- Countdown ---------- */
+  .count{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .count .box{background:var(--maroon);color:var(--cream);border:1px solid var(--gold);border-radius:14px;min-width:78px;padding:14px 8px 10px}
+  .count .num{font-family:'Marcellus',serif;font-size:32px;color:var(--gold2);line-height:1}
+  .count .lbl{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;margin-top:6px;color:#eecfa0}
+
+  /* ---------- Ceremonies ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .ceremony{background:#fffdf4;border:1px solid #e6cf8f;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.28);text-align:center}
+  .ceremony img{width:100%;height:340px;object-fit:cover;display:block}
+  .ceremony .body{padding:24px 22px 28px}
+  .ceremony h3{font-size:24px;color:var(--maroon2);margin-bottom:8px}
+  .ceremony p{font-size:14.5px;line-height:1.65;color:#5b4238;font-weight:300}
+
+  /* ---------- Details ---------- */
+  .details{background:linear-gradient(180deg,#571418,#3c0a0e);color:var(--cream)}
+  .details .card{background:rgba(255,250,230,.06);border-color:rgba(212,175,55,.5);box-shadow:none;color:var(--cream)}
+  .details .card::before{border-color:rgba(212,175,55,.3)}
+  .details h2{color:var(--gold2)}
+  .big-line{font-family:'Cormorant Garamond',serif;font-size:clamp(21px,4.6vw,27px);line-height:1.55}
+  .btn{display:inline-block;margin-top:22px;background:linear-gradient(180deg,#e9c860,#c49a26);color:#3a2403;font-weight:600;letter-spacing:1px;padding:13px 30px;border-radius:999px;text-decoration:none;font-size:14.5px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold2);box-shadow:none}
+
+  /* ---------- RSVP ---------- */
+  .rsvp .phone{font-family:'Marcellus',serif;font-size:clamp(24px,5.4vw,34px);color:var(--maroon2);letter-spacing:1px;text-decoration:none}
+  .rsvp .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+  footer{background:var(--deep);color:#cdb27a;text-align:center;padding:36px 20px 44px;font-size:13px;letter-spacing:1px}
+  footer .om{color:var(--gold);font-size:24px;display:block;margin-bottom:8px}
+
+  /* music toggle */
+  #musicBtn{position:fixed;right:16px;bottom:16px;z-index:50;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:rgba(43,6,9,.85);color:var(--gold2);font-size:21px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+
+<!-- ======================= CONFIG-DRIVEN CONTENT =======================
+     To reuse this invitation for another puja, edit the CONFIG values in
+     the <script> at the bottom of this file (names, date, venue, hosts,
+     RSVP phone) and swap the two images in /images. Nothing else changes.
+========================================================================= -->
+
+<div id="entry" role="button" aria-label="Open invitation">
+  <div class="om">ॐ</div>
+  <p>॥ ॐ नमः शिवाय ॥ &nbsp;·&nbsp; ॥ श्री सत्यनारायण स्वामिने नमः ॥</p>
+  <h1>Sri Satyanarayana Vratham<br>&amp; Rudrabhishekam</h1>
+  <div class="date">Sunday, December 6, 2026 · 6:30 AM · Liberty Hill, Texas</div>
+  <div class="tap">🪔 &nbsp;Tap to enter with music &amp; flower shower&nbsp; 🌸</div>
+</div>
+
+<div id="petals"></div>
+
+<header class="hero">
+  <div class="sloka">॥ ॐ नमः शिवाय ॥</div>
+  <div class="om-big">ॐ</div>
+  <p class="kicker" style="color:#eecfa0">With the blessings of Lord Shiva &amp; Sri Satyanarayana Swamy</p>
+  <h1>Sri Satyanarayana Vratham<br><span class="amp">&amp;</span> Rudrabhishekam</h1>
+  <p class="sub">A sacred morning of prayer, blessings &amp; togetherness</p>
+  <div class="when">SUNDAY · DECEMBER 6, 2026 · 6:30 AM · FOLLOWED BY LUNCH</div>
+  <svg class="gopuram" viewBox="0 0 520 120" fill="none" aria-hidden="true">
+    <g fill="#d4af37" opacity="0.9">
+      <rect x="235" y="6" width="50" height="10" rx="3"/><circle cx="260" cy="4" r="4"/>
+      <rect x="215" y="18" width="90" height="12" rx="3"/>
+      <rect x="195" y="32" width="130" height="14" rx="3"/>
+      <rect x="170" y="48" width="180" height="16" rx="3"/>
+      <rect x="140" y="66" width="240" height="18" rx="3"/>
+      <rect x="105" y="86" width="310" height="20" rx="3"/>
+      <rect x="60" y="108" width="400" height="10" rx="3"/>
+    </g>
+    <g fill="#2b0609"><circle cx="230" cy="24" r="3.4"/><circle cx="260" cy="24" r="3.4"/><circle cx="290" cy="24" r="3.4"/>
+    <circle cx="222" cy="39" r="3.4"/><circle cx="260" cy="39" r="3.4"/><circle cx="298" cy="39" r="3.4"/>
+    <circle cx="212" cy="56" r="3.4"/><circle cx="260" cy="56" r="3.4"/><circle cx="308" cy="56" r="3.4"/></g>
+  </svg>
+</header>
+
+<section style="background:linear-gradient(180deg,var(--deep),#571418)">
+  <div class="wrap">
+    <div class="card">
+      <p class="kicker">With Divine Blessings</p>
+      <div class="divider">❀ ❀ ❀</div>
+      <p class="serif-i" style="font-size:21px;line-height:1.7;color:#5b4238">
+        With the blessings of Lord Shiva, Sri Satyanarayana Swamy, our elders and our families,
+        we cordially invite you and your family to join us for a sacred
+        <strong>Sri Satyanarayana Vratham</strong> and <strong>Rudrabhishekam</strong>,
+        followed by lunch prasadam.
+      </p>
+      <h2 style="color:var(--maroon2);margin-top:26px;font-size:22px">Counting down to the Muhurtham</h2>
+      <div class="count" id="countdown">
+        <div class="box"><div class="num" id="cd-d">--</div><div class="lbl">Days</div></div>
+        <div class="box"><div class="num" id="cd-h">--</div><div class="lbl">Hours</div></div>
+        <div class="box"><div class="num" id="cd-m">--</div><div class="lbl">Minutes</div></div>
+        <div class="box"><div class="num" id="cd-s">--</div><div class="lbl">Seconds</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#571418">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:30px">
+      <p class="kicker" style="color:#eecfa0">Sacred Ceremonies</p>
+      <h2 style="color:#fff3d6;font-size:clamp(26px,5.6vw,36px);margin-top:8px">The Pujas</h2>
+    </div>
+    <div class="grid">
+      <article class="ceremony">
+        <img src="images/satyanarayana.webp" alt="Sri Satyanarayana Swamy">
+        <div class="body">
+          <h3>Sri Satyanarayana Vratham</h3>
+          <p>The divine katha of Lord Satyanarayana — a prayer of gratitude and devotion,
+             seeking truth, prosperity and well-being for all who gather.</p>
+        </div>
+      </article>
+      <article class="ceremony">
+        <img src="images/rudrabhishekam.webp" alt="Rudrabhishekam — abhishekam to Lord Shiva">
+        <div class="body">
+          <h3>Rudrabhishekam</h3>
+          <p>The sacred abhishekam to Lord Shiva with the chanting of Rudram —
+             invoking peace, health and the removal of all obstacles.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="details">
+  <div class="wrap">
+    <div class="card">
+      <p class="kicker" style="color:#eecfa0">When &amp; Where</p>
+      <div class="divider">❖</div>
+      <p class="big-line">Sunday, December 6, 2026 at 6:30 AM<br>
+      <span style="font-size:.82em;color:#f6dfa2">Puja followed by Lunch Prasadam</span></p>
+      <p class="big-line" style="margin-top:18px">116 Greenthread Dr<br>Liberty Hill, TX 78642</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=116+Greenthread+Dr+Liberty+Hill+TX+78642" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<section style="background:#571418">
+  <div class="wrap">
+    <div class="card">
+      <p class="kicker">Your Hosts</p>
+      <div class="divider">❀</div>
+      <p class="serif-i" style="font-size:22px;line-height:1.8;color:#5b4238">
+        With love and devotion, we invite you to grace this auspicious occasion<br>
+        with your presence and blessings.
+      </p>
+      <h2 style="color:var(--maroon2);margin-top:20px;font-size:clamp(21px,4.8vw,27px);line-height:1.5">
+        Pratyush &amp; Naresh<br>Reshitha Sri<br>Chethan Shiv
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="rsvp" style="background:linear-gradient(180deg,#571418,var(--deep))">
+  <div class="wrap">
+    <div class="card">
+      <p class="kicker">We hope you can join us</p>
+      <h2 style="color:var(--maroon2);font-size:clamp(26px,5.6vw,34px);margin:10px 0 6px">RSVP</h2>
+      <p style="font-weight:300;color:#5b4238;line-height:1.7">Your presence will make this day even more special.<br>
+      Kindly RSVP by phone so we can plan the prasadam for everyone.</p>
+      <div style="margin:22px 0 4px">
+        <a class="phone" id="rsvpPhone" href="#">RSVP number coming soon</a>
+      </div>
+      <div class="row">
+        <a class="btn" id="rsvpCall" href="#" style="display:none">📞 Call to RSVP</a>
+        <a class="btn ghost" id="rsvpWa" href="#" target="_blank" rel="noopener" style="display:none;color:var(--maroon2);border-color:var(--maroon2)">💬 WhatsApp RSVP</a>
+      </div>
+      <div class="divider" style="margin-top:26px">❈</div>
+      <p class="serif-i" style="font-size:18px;color:#8a6d1f">॥ लोकाः समस्ताः सुखिनो भवन्तु ॥<br>May all beings everywhere be happy and free</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="om">ॐ</span>
+  Om Namah Shivaya · Sri Satyanarayana Swamy Blessings<br>
+  <span style="opacity:.75">With gratitude — the host family</span>
+</footer>
+
+<button id="musicBtn" aria-label="Toggle music">🔊</button>
+<audio id="bgm" src="audio/om-namah-shivaya.mp3" loop preload="auto"></audio>
+
+<script>
+/* ==================== CONFIG — edit here to reuse ==================== */
+const CONFIG = {
+  // Sunday, December 6, 2026, 6:30 AM Central (for the countdown)
+  eventDateISO: "2026-12-06T06:30:00-06:00",
+  // Host RSVP phone — set this (e.g. "+1 512 555 0123") and the RSVP
+  // number, Call button and WhatsApp button appear automatically.
+  rsvpPhone: ""
+};
+/* ==================================================================== */
+
+// RSVP phone wiring
+(function(){
+  const p = (CONFIG.rsvpPhone || "").trim();
+  const num = document.getElementById('rsvpPhone');
+  if(!p){ return; }
+  const tel = p.replace(/[^+\d]/g,'');
+  num.textContent = "📞 " + p;
+  num.href = "tel:" + tel;
+  const call = document.getElementById('rsvpCall');
+  call.href = "tel:" + tel; call.style.display = "inline-block";
+  const wa = document.getElementById('rsvpWa');
+  wa.href = "https://wa.me/" + tel.replace(/\D/g,'') + "?text=" + encodeURIComponent("Namaste! We will attend the Satyanarayana Vratham & Rudrabhishekam on Dec 6.");
+  wa.style.display = "inline-block";
+})();
+
+// Countdown
+(function(){
+  const target = new Date(CONFIG.eventDateISO).getTime();
+  const el = id => document.getElementById(id);
+  function tick(){
+    let diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
+    el('cd-d').textContent = d; el('cd-h').textContent = String(h).padStart(2,'0');
+    el('cd-m').textContent = String(m).padStart(2,'0'); el('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// Flower shower
+function showerPetals(n){
+  const box = document.getElementById('petals');
+  const colors = ['#f7a8b8','#f6c453','#e07b24','#f28ba8','#ffd9a0'];
+  for(let i=0;i<n;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 9 + Math.random()*11;
+    p.style.width = size+'px'; p.style.height = size*0.82+'px';
+    p.style.left = Math.random()*100+'vw';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration = (4.5 + Math.random()*4.5)+'s';
+    p.style.animationDelay = (Math.random()*1.6)+'s';
+    box.appendChild(p);
+    setTimeout(()=>p.remove(), 11500);
+  }
+}
+
+// Entry: tap to open, start music + flowers
+(function(){
+  const entry = document.getElementById('entry');
+  const bgm = document.getElementById('bgm');
+  const btn = document.getElementById('musicBtn');
+  entry.addEventListener('click', () => {
+    entry.classList.add('hide');
+    showerPetals(70);
+    bgm.volume = 0.85;
+    bgm.play().then(()=>{ btn.style.display='flex'; }).catch(()=>{ btn.style.display='flex'; });
+  });
+  btn.addEventListener('click', () => {
+    if(bgm.paused){ bgm.play(); btn.textContent='🔊'; }
+    else { bgm.pause(); btn.textContent='🔇'; }
+  });
+})();
+</script>
+</body>
+</html>
