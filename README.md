@@ -36,3 +36,18 @@ headcount. Guests never see the sheet or each other's responses.
 The Google Form entry IDs are mapped in the `CONFIG` block in `index.html` —
 if the form questions are ever recreated, refresh them from the new form's
 pre-filled link.
+
+## RSVP emails (Apps Script)
+
+`apps-script/Code.gs` is the backup copy of the Google Apps Script bound to
+the response spreadsheet (Sheet → Extensions → Apps Script). It sends:
+
+- a designed HTML **confirmation** on every new RSVP (`onRsvpSubmit` trigger),
+  sender name "Naresh & Pratyusha Chinthalacheruvu", reply-to the host email;
+- a one-time **reminder** on Dec 5, 2026, 10:00 AM CST (`sendReminders`
+  trigger) to Yes/Maybe guests;
+- `sendConfirmationsToList()` is a manual catch-up for guests already in the
+  sheet. Duplicate sends are blocked via PropertiesService keys.
+
+The `apps-script` folder is excluded from the published websites
+(`_config.yml` / `.vercelignore`) — it lives only in this repo.
